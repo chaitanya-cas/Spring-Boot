@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!-- Motor Bean -->
+    <bean id="motor" class="cas.SpringSetterInjection02.Motor">
+        <property name="motorId" value="401"/>
+        <property name="motorType" value="Electronic Motor"/>
+    </bean>
+
+    <!-- ToyCar Bean -->
+    <bean id="toyCar" class="cas.SpringSetterInjection02.ToyCar">
+        <property name="toyCarId" value="101"/>
+        <property name="toyCarBrand" value="Hot Wheels"/>
+
+        <!-- Object Injection -->
+        <property name="motor" ref="motor"/>
+    </bean>
+
+</beans>
